@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    --bg: #f9f7f2;
+    --text: #1a1a1a;
+    --accent: #8c7862;
+    --border: #e2ddd3;
+    --white: #ffffff;
+}
+
+body.dark-mode {
+    --bg: #1a1a1a;
+    --text: #f9f7f2;
+    --border: #333;
+    --white: #666060;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    margin: 0;
+    transition: 0.4s ease;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.03; /* Very subtle! */
+    pointer-events: none;
+    z-index: 10000;
+}
+.editorial-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    padding: 60px 40px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 60px;
+}
+
+h1 em { font-style: italic; }
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 15px 0;
+    border-bottom: 1px solid transparent;
+    opacity: 0.5;
+    transition: 0.3s;
+    transition: opacity 0.3s ease, letter-spacing 0.3s ease;
+}
+
+nav a.active, nav a:hover {
+    opacity: 1;
+    border-bottom: 1px solid var(--accent);
+    letter-spacing: 3px; /* Subtle expansion on hover */
+}
+
+/* Main Content */
+.content-area {
+    padding: 100px;
+}
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 50px;
+}
+
+.section-title em { font-style: italic; font-weight: 400; }
+
+/* Form Elements */
+.input-group {
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+}
+
+input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 1.2rem;
+    color: var(--text);
+    outline: none;
+}
+
+.main-btn {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    padding: 20px 40px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Results */
+.result-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.theme-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    cursor: pointer;
+    margin-top: auto;
+}
+/* Service Selection Grid */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.service-item {
+    border: 1px solid var(--border);
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.service-item:hover {
+    background-color: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    transform: translateY(-5px); /* Gentle lift */
+    box-shadow: 0 10px 20px rgba(140, 120, 98, 0.1);
+}
+
+.sub-result {
+    margin-top: 20px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+/* Animation for that smooth editorial reveal */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-area {
+    animation: fadeUp 1s ease-out;
+}
+
+.section-title em {
+    display: inline-block;
+    animation: fadeUp 1.2s ease-out;
+}
+em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--accent); /* This gives it that warm coffee pop */
+}
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .editorial-container {
+        display: block; /* Stack sidebar and content vertically */
+    }
+    .sidebar {
+        padding: 30px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    nav {
+        display: flex;
+        overflow-x: auto; /* Allow scrolling through tools horizontally */
+        gap: 20px;
+        padding-bottom: 10px;
+        scrollbar-width: none; /* Hide scrollbar for clean look */
+    }
+
+    nav::-webkit-scrollbar { display: none; }
+
+    nav a {
+        white-space: nowrap; /* Prevent text from wrapping */
+        padding: 5px 0;
+    }
+
+    .content-area {
+        padding: 40px 20px;
+    }
+
+    .editorial-grid {
+        grid-template-columns: 1fr; /* Stack inputs and results */
+        gap: 50px;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .result-display {
+        font-size: 4rem; /* Smaller text so it fits the screen */
+    }
+}
+.sidebar-copyright {
+    margin-top: 40px;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.4;
+    line-height: 1.6;
+}
+.currency-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.currency-btn.active {
+    background: var(--text);
+    color: var(--bg); /* Inverts colors for the 'Coffee' effect */
+    border-color: var(--text);
+}
+.export-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Playfair Display', serif; /* لاستخدام الخط المائل الأنيق */
+    font-style: italic;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    text-transform: capitalize;
+}
+
+.export-btn:hover {
+    background-color: var(--text);
+    color: var(--bg);
+    letter-spacing: 1px;
+}
+/* إخفاء الشريط في شاشات الكمبيوتر */
+.mobile-dock {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-dock {
+        display: flex;
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 400px;
+        height: 65px;
+        background: rgba(255, 255, 255, 0.1); /* تأثير الزجاج */
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(140, 120, 98, 0.2); /* لون قهوة خفيف */
+        border-radius: 20px;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .dock-item {
+        background: none;
+        border: none;
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        opacity: 0.6;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .dock-item.active {
+        opacity: 1;
+        transform: translateY(-5px);
+        color: #8c7862; /* لون القهوة */
+    }
+
+    .dock-item span {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* تأكد من إضافة مساحة في أسفل الصفحة حتى لا يغطي الشريط المحتوى */
+    body {
+        padding-bottom: 100px;
+    }
+}

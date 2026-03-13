@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance | Editorial Suite</title>
+    
+    <meta name="description" content="A minimalist editorial finance suite featuring professional tools for subscription tracking, budgeting, and debt payoff.">
+    <meta name="keywords" content="finance dashboard, subscription tracker, budget calculator, minimalist design">
+    
+    <meta property="og:title" content="Finance | Editorial Suite">
+    <meta property="og:description" content="Clean, functional, and editorial financial tools.">
+    <meta property="og:type" content="website">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="editorial-container">
+        <aside class="sidebar">
+            <header>
+                <h1>Financial <br><em>Suite</em></h1>
+            </header>
+            <nav id="main-nav">
+                <a href="#" onclick="showTool('tip')" class="active">Tip Calculator</a>
+                <a href="#" onclick="showTool('budget')">Monthly Budget</a>
+                <a href="#" onclick="showTool('savings')">Savings Goal</a>
+                <a href="#" onclick="showTool('debt')">Debt Payoff</a>
+                <a href="#" onclick="showTool('sub')">Subscriptions</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="toggleTheme()" class="theme-btn">Toggle Mood</button>
+            </div>
+            <div class="export-section" style="margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
+                <button onclick="exportToPDF()" class="export-btn" style="width: 100%; text-align: left;">
+                    <span style="margin-right: 8px;">↓</span> Export Report
+                </button>
+            </div>
+            <footer class="sidebar-copyright">
+               <p>&copy; 2026 Editorial Suite. <br>All Rights Reserved.</p>
+            </footer>
+            <div class="currency-toggle" style="margin-bottom: 20px;">
+               <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.5; display: block; margin-bottom: 8px;">Currency</span>
+               <div class="toggle-group" style="display: flex; gap: 10px;">
+                  <button id="btn-usd" class="currency-btn active" onclick="setCurrency('USD', '$')">$ USD</button>
+                   <button id="btn-eur" class="currency-btn" onclick="setCurrency('EUR', '€')">€ EUR</button>
+               </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <header class="dynamic-header">
+                <p id="day-date" style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.65rem; opacity: 0.6; margin-bottom: 10px;"></p>
+                <h2 id="greeting-text" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; margin: 0;"></h2>
+            </header>
+            
+            <section id="tip-tool" class="tool-section">
+                <div class="editorial-grid">
+                    <div class="input-pane">
+                        <h2 class="section-title">Tip <em>Calculator</em></h2>
+                        <div class="input-group">
+                            <label>Total Bill Amount</label>
+                            <input type="number" id="bill" placeholder="0.00">
+                        </div>
+                        <div class="input-group">
+                            <label>Tip Percentage (%)</label>
+                            <input type="number" id="tipPercent" value="15">
+                        </div>
+                        <div class="input-group">
+                            <label>Number of People</label>
+                            <input type="number" id="people" value="1">
+                        </div>
+                        <button class="main-btn" onclick="calcTip()">Calculate</button>
+                    </div>
+                    <div class="result-pane">
+                        <label>Summary</label>
+                        <div class="result-display" id="tip-res">$0.00</div>
+                        <p class="sub-result" id="per-person-res">Per person: $0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="budget-tool" class="tool-section" style="display:none;">
+                <div class="editorial-grid">
+                    <div class="input-pane">
+                        <h2 class="section-title">Monthly <em>Budget</em></h2>
+                        <div class="input-group">
+                            <label>Monthly Income</label>
+                            <input type="number" id="income" placeholder="0.00">
+                        </div>
+                        <button class="main-btn" onclick="calcBudget()">Allocate (50/30/20)</button>
+                    </div>
+                    <div class="result-pane">
+                        <canvas id="budgetChart"></canvas>
+                        <div class="mini-results">
+                            <p>Needs: <span id="res-needs">$0</span></p>
+                            <p>Wants: <span id="res-wants">$0</span></p>
+                            <p>Savings: <span id="res-savings">$0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="savings-tool" class="tool-section" style="display:none;">
+                <div class="editorial-grid">
+                    <div class="input-pane">
+                        <h2 class="section-title">Savings <em>Goal</em></h2>
+                        <div class="input-group">
+                            <label>Goal Amount</label>
+                            <input type="number" id="saveGoal" placeholder="0.00">
+                        </div>
+                        <div class="input-group">
+                            <label>Monthly Contribution</label>
+                            <input type="number" id="saveMonthly" placeholder="0.00">
+                        </div>
+                        <button class="main-btn" onclick="calcSavings()">Estimate Time</button>
+                    </div>
+                    <div class="result-pane">
+                        <label>Months to reach goal</label>
+                        <div class="result-display" id="save-res">0</div>
+                    </div>
+                </div>
+            </section>
+            <section id="debt-tool" class="tool-section" style="display:none;">
+    <div class="editorial-grid">
+        <div class="input-pane">
+            <h2 class="section-title">Debt <em>Payoff</em></h2>
+            <div class="input-group">
+                <label>Total Debt Amount</label>
+                <input type="number" id="debtAmount" placeholder="0.00">
+            </div>
+            <div class="input-group">
+                <label>Monthly Payment</label>
+                <input type="number" id="debtPayment" placeholder="0.00">
+            </div>
+            <div class="input-group">
+                <label>Annual Interest Rate (%)</label>
+                <input type="number" id="debtInterest" placeholder="0.00">
+            </div>
+            <button class="main-btn" onclick="calcDebt()">Calculate Payoff</button>
+        </div>
+        <div class="result-pane">
+            <label>Months until debt free</label>
+            <div class="result-display" id="debt-res">0</div>
+            <p class="sub-result" id="debt-total-paid">Total interest: $0.00</p>
+        </div>
+    </div>
+</section>
+
+            <section id="sub-tool" class="tool-section" style="display:none;">
+    <div class="editorial-grid">
+        <div class="input-pane">
+            <h2 class="section-title">Subscription <em>Tracker</em></h2>
+            
+            <label>Quick Add Service</label>
+            <div class="service-grid">
+                <div class="service-item" onclick="setSub('Netflix', 15.49)">
+                    <span>Netflix</span>
+                </div>
+                <div class="service-item" onclick="setSub('Spotify', 11.99)">
+                    <span>Spotify</span>
+                </div>
+                <div class="service-item" onclick="setSub('iCloud', 2.99)">
+                    <span>iCloud</span>
+                </div>
+                <div class="service-item" onclick="setSub('ChatGPT', 20.00)">
+                    <span>ChatGPT+</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Service Name</label>
+                <input type="text" id="subName" placeholder="e.g. Netflix">
+            </div>
+            <div class="input-group">
+                <label>Monthly Cost</label>
+                <input type="number" id="subMonthly" placeholder="0.00">
+            </div>
+            <div class="input-group">
+                <label>Duration (Months)</label>
+                <input type="number" id="subDuration" value="12">
+            </div>
+            <button class="main-btn" onclick="calcSub()">Calculate Total</button>
+        </div>
+        
+        <div class="result-pane">
+            <label id="res-label">Total Cost</label>
+            <div class="result-display" id="sub-res">$0.00</div>
+            <p class="sub-result" id="sub-yearly">Yearly cost: $0.00</p>
+        </div>
+    </div>
+</section>
+
+            </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
